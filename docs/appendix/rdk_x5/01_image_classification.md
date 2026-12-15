@@ -76,7 +76,7 @@ sidebar_position: 1
 
 以下为 `samples/vision/resnet` 统一版在 RDK X5 上的实测数据（224×224，INT8 NV12，`hrt_model_exec perf` 纯模型推理）：
 
-| Model | 参数量(M) | FLOPs(B) | 单线程延迟(ms) | 单线程FPS | 双线程FPS | FP32 Top-1 | 板端 Top-1 | GitHub 仓库 |
+| Model | 参数量(M) | FLOPs(B) | 单线程延迟(ms) | 单线程 FPS | 双线程 FPS | FP32 Top-1 | 板端 Top-1 | GitHub 仓库 |
 | --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | --- |
 | ResNet-18 | 11.69 | 3.63 | 2.740 | 364 | 409 | 59.35% | 58.91% | [GitHub](https://github.com/D-Robotics/rdk_model_zoo/tree/main/samples/vision/resnet) |
 | ResNet-34 | 21.80 | 7.33 | 4.625 | 216 | 231 | 64.92% | 64.30% | [GitHub](https://github.com/D-Robotics/rdk_model_zoo/tree/main/samples/vision/resnet) |

@@ -6,7 +6,7 @@ sidebar_position: 1
 
 ## 性能
 
-| Device | Model | 输入尺寸 | 类别数 | 单线程延迟(ms) | 单线程FPS | 12线程延迟(ms) | 12线程FPS | CPU延迟(ms) | 参数量(M) | FLOPs(B) | GitHub 仓库 |
+| Device | Model | 输入尺寸 | 类别数 | 单线程延迟(ms) | 单线程 FPS | 12 线程延迟(ms) | 12 线程 FPS | CPU 延迟(ms) | 参数量(M) | FLOPs(B) | GitHub 仓库 |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
 | RDK S600 | YOLO11l CLS | 224×224 | 1000 | 0.654 | 1497.623 | 1.418 | 7986.583 | 0.5 | 42.6 M | 50.4 M | [GitHub](https://github.com/D-Robotics/rdk_model_zoo/tree/main/samples/vision/ultralytics_yolo) |
 | RDK S600 | YOLO11m CLS | 224×224 | 1000 | 0.534 | 1830.295 | 1.042 | 10636.601 | 0.5 | 32.8 M | 39.3 M | [GitHub](https://github.com/D-Robotics/rdk_model_zoo/tree/main/samples/vision/ultralytics_yolo) |
@@ -51,7 +51,7 @@ sidebar_position: 1
 
 以下为 `samples/vision/resnet` 统一版在 RDK S600 上的实测数据（224×224，INT8 NV12，`hrt_model_exec perf` 纯模型推理）：
 
-| Device | Model | 参数量(M) | FLOPs(B) | 单线程延迟(ms) | 单线程FPS | 双线程FPS | FP32 Top-1 | 板端 Top-1 | GitHub 仓库 |
+| Device | Model | 参数量(M) | FLOPs(B) | 单线程延迟(ms) | 单线程 FPS | 双线程 FPS | FP32 Top-1 | 板端 Top-1 | GitHub 仓库 |
 | --- | --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | --- |
 | RDK S600 | ResNet-18 | 11.69 | 3.63 | 0.394 | 2452 | 4738 | 59.35% | 58.88% | [GitHub](https://github.com/D-Robotics/rdk_model_zoo/tree/main/samples/vision/resnet) |
 | RDK S600 | ResNet-34 | 21.80 | 7.33 | 0.525 | 1860 | 3493 | 64.92% | 64.23% | [GitHub](https://github.com/D-Robotics/rdk_model_zoo/tree/main/samples/vision/resnet) |

@@ -6,7 +6,7 @@ sidebar_position: 4
 
 
 
-| Device | Model | 输入尺寸 | 类别数 | 单线程延迟(ms) | 单线程FPS | 双线程延迟(ms) | 双线程FPS | CPU延迟(ms) | 参数量(M) | FLOPs(B) | GitHub 仓库 |
+| Device | Model | 输入尺寸 | 类别数 | 单线程延迟(ms) | 单线程 FPS | 双线程延迟(ms) | 双线程 FPS | CPU 延迟(ms) | 参数量(M) | FLOPs(B) | GitHub 仓库 |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
 | RDK S100 | YOLO11l Pose | 640×640 | 80 | 7.23 | 136.91 | 13.48 | 147.21 | 1.0 | 26.2 M | 90.7 M | [GitHub](https://github.com/D-Robotics/rdk_model_zoo/tree/main/samples/vision/ultralytics_yolo) |
 | RDK S100 | YOLO11m Pose | 640×640 | 80 | 5.89 | 167.50 | 10.79 | 183.34 | 1.0 | 20.9 M | 71.7 M | [GitHub](https://github.com/D-Robotics/rdk_model_zoo/tree/main/samples/vision/ultralytics_yolo) |

@@ -6,7 +6,7 @@ sidebar_position: 3
 
 ## 性能
 
-| Device | Model | 输入尺寸 | 类别数 | 单线程延迟(ms) | 单线程FPS | 12线程延迟(ms) | 12线程FPS | CPU延迟(ms) | 参数量(M) | FLOPs(B) | GitHub 仓库 |
+| Device | Model | 输入尺寸 | 类别数 | 单线程延迟(ms) | 单线程 FPS | 12 线程延迟(ms) | 12 线程 FPS | CPU 延迟(ms) | 参数量(M) | FLOPs(B) | GitHub 仓库 |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
 | RDK S600 | YOLO11l Seg | 640×640 | 80 | 4.268 | 233.082 | 12.015 | 967.109 | 5.0 | 27.6 M | 142.2 M | [GitHub](https://github.com/D-Robotics/rdk_model_zoo/tree/main/samples/vision/ultralytics_yolo) |
 | RDK S600 | YOLO11m Seg | 640×640 | 80 | 3.624 | 274.240 | 9.977 | 1161.123 | 5.0 | 22.4 M | 123.3 M | [GitHub](https://github.com/D-Robotics/rdk_model_zoo/tree/main/samples/vision/ultralytics_yolo) |

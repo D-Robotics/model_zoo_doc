@@ -6,7 +6,7 @@ sidebar_position: 1
 
 
 
-| Device | Model | 输入尺寸 | 类别数 | 单线程延迟(ms) | 单线程FPS | 双线程延迟(ms) | 双线程FPS | CPU延迟(ms) | 参数量(M) | FLOPs(B) | GitHub 仓库 |
+| Device | Model | 输入尺寸 | 类别数 | 单线程延迟(ms) | 单线程 FPS | 双线程延迟(ms) | 双线程 FPS | CPU 延迟(ms) | 参数量(M) | FLOPs(B) | GitHub 仓库 |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
 | RDK S100 | EfficientNet_lite0 | 224x224 | 1000 | 0.448 | 2107.8 | 0.591 | 4827.9 | - | 4.7 | - | [GitHub](https://github.com/D-Robotics/rdk_model_zoo/tree/main/samples/vision/efficientnet) |
 | RDK S100 | EfficientNet_lite1 | 240x240 | 1000 | 0.489 | 1949.0 | 0.708 | 4086.5 | - | 5.4 | - | [GitHub](https://github.com/D-Robotics/rdk_model_zoo/tree/main/samples/vision/efficientnet) |
@@ -56,7 +56,7 @@ sidebar_position: 1
 
 以下为 `samples/vision/resnet` 统一版在 RDK S100 / RDK S100P 上的实测数据（224×224，INT8 NV12，`hrt_model_exec perf` 纯模型推理）：
 
-| Device | Model | 参数量(M) | FLOPs(B) | 单线程延迟(ms) | 单线程FPS | 双线程FPS | FP32 Top-1 | 板端 Top-1 | GitHub 仓库 |
+| Device | Model | 参数量(M) | FLOPs(B) | 单线程延迟(ms) | 单线程 FPS | 双线程 FPS | FP32 Top-1 | 板端 Top-1 | GitHub 仓库 |
 | --- | --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | --- |
 | RDK S100 | ResNet-18 | 11.69 | 3.63 | 0.631 | 1553 | 2583 | 59.35% | 58.79% | [GitHub](https://github.com/D-Robotics/rdk_model_zoo/tree/main/samples/vision/resnet) |
 | RDK S100 | ResNet-34 | 21.80 | 7.33 | 0.918 | 1066 | 1513 | 64.92% | 64.26% | [GitHub](https://github.com/D-Robotics/rdk_model_zoo/tree/main/samples/vision/resnet) |

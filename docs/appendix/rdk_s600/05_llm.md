@@ -15,15 +15,15 @@ sidebar_position: 5
 
 - model：模型名。
 
-- BPU core num：模型运行时占用的BPU核数量。
+- BPU core num：模型运行时占用的 BPU 核数量。
 
 - qtype：模型的量化精度。
 
-- max context：模型累计能处理的token序列最大长度。
+- max context：模型累计能处理的 token 序列最大长度。
 
 - TTFT(ms)：首字生成时间。
 
-- Decode(TPS)：Decode阶段每秒生成的token数。
+- Decode (TPS)：Decode 阶段每秒生成的 token 数。
 
 - memory(GB)：模型的内存占用量。
 
