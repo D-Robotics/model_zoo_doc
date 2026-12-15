@@ -4,7 +4,7 @@ sidebar_position: 1
 
 # 图像分类
 
-| Model | 输入尺寸 | 参数量(M) | Float Top-1 | Quant Top-1 | 单线程延迟(ms) | FPS | GitHub仓库 |
+| Model | 输入尺寸 | 参数量(M) | Float Top-1 | Quant Top-1 | 单线程延迟(ms) | FPS | GitHub 仓库 |
 | --- | --- | --- | --- | --- | --- | --- | --- |
 | convnext_tiny | 224x224 | 28.6 | 80.65% | 79.98% | 19.53 | 201.6 | [GitHub](https://github.com/D-Robotics/rdk_model_zoo/tree/main/samples/vision/convnext) |
 | edgenext_xxsmall | 256x256 | 1.33 | 71.43% | 69.34% | 1.65 | 2191.3 | [GitHub](https://github.com/D-Robotics/rdk_model_zoo/tree/main/samples/vision/edgenext) |
@@ -76,7 +76,7 @@ sidebar_position: 1
 
 以下为 `samples/vision/resnet` 统一版在 RDK X5 上的实测数据（224×224，INT8 NV12，`hrt_model_exec perf` 纯模型推理）：
 
-| Model | 参数量(M) | FLOPs(B) | 单线程延迟(ms) | 单线程FPS | 双线程FPS | FP32 Top-1 | 板端 Top-1 | GitHub仓库 |
+| Model | 参数量(M) | FLOPs(B) | 单线程延迟(ms) | 单线程FPS | 双线程FPS | FP32 Top-1 | 板端 Top-1 | GitHub 仓库 |
 | --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | --- |
 | ResNet-18 | 11.69 | 3.63 | 2.740 | 364 | 409 | 59.35% | 58.91% | [GitHub](https://github.com/D-Robotics/rdk_model_zoo/tree/main/samples/vision/resnet) |
 | ResNet-34 | 21.80 | 7.33 | 4.625 | 216 | 231 | 64.92% | 64.30% | [GitHub](https://github.com/D-Robotics/rdk_model_zoo/tree/main/samples/vision/resnet) |

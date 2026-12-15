@@ -10,7 +10,7 @@ import DocScope from '@site/src/components/DocScope';
 
 ## Overview
 
-Model Zoo inference interfaces are selected by hardware platform and branch. On the unified **`main`** branch (v2.0.0+), vision, speech, and robotics Python samples for both RDK X5 and RDK S series (S100 / S100P / S600) uniformly use **`hbm_runtime`**, C++ samples use `hb_dnn` / `hb_ucp`, and on-device LLM / VLM samples use native C++ or the official OELLM SDK:
+Model Zoo inference interfaces are selected by hardware platform and branch. On the unified **`main`** branch (v2.0.0+), vision, speech, and robotics Python samples for both RDK X5 and RDK S series (RDK S100 / RDK S100P / RDK S600) uniformly use **`hbm_runtime`**, C++ samples use `hb_dnn` / `hb_ucp`, and on-device LLM / VLM samples use native C++ or the official OELLM SDK:
 
 | Platform | Branch | Python Interface | C/C++ Interface | Source |
 | :--- | :--- | :--- | :--- | :--- |
@@ -23,7 +23,7 @@ Model Zoo inference interfaces are selected by hardware platform and branch. On 
 
 `hbm_runtime` is the unified Python inference interface used by both RDK X5 and RDK S series. The interface name is identical, while underlying dependencies, model formats, and NV12 input handling differ:
 
-| Item | RDK X5 | RDK S Series (S100 / S100P / S600) |
+| Item | RDK X5 | RDK S Series (RDK S100 / RDK S100P / RDK S600) |
 | :--- | :--- | :--- |
 | Underlying Dependency | `libdnn` | `libhbucp` |
 | Model Format | `.bin` (Bayes-E) | `.hbm` (Nash-E / Nash-M / Nash-P) |
@@ -75,8 +75,8 @@ result = outputs[model_name][output_names[0]]
 
 #### Detailed API Documentation
 
-- Python API: 👉 [RDK X5 hbm_runtime Python API Documentation](https://developer.d-robotics.cc/rdk_x_doc/en/Basic_Application/multi_media_sp_dev_api/RDK_X5/pydev_multimedia_api_x5/ai-python-api)
-- C/C++ API: 👉 [RDK X5 `hb_dnn` Runtime Development Docs](https://developer.d-robotics.cc/oe_x5_doc/cn/oe_mapper/source/runtime.html)
+- Python API: [RDK X5 hbm_runtime Python API Documentation](https://developer.d-robotics.cc/rdk_x_doc/en/Basic_Application/multi_media_sp_dev_api/RDK_X5/pydev_multimedia_api_x5/ai-python-api)
+- C/C++ API: [RDK X5 `hb_dnn` Runtime Development Docs](https://developer.d-robotics.cc/oe_x5_doc/en/oe_mapper/source/runtime.html)
 
 </DocScope>
 
@@ -121,9 +121,9 @@ result = outputs[model_name][output_names[0]]
 
 #### Detailed API Documentation
 
-- Python API: 👉 [RDK S hbm_runtime Python API Documentation](https://developer.d-robotics.cc/rdk_s_doc/en/Algorithm_Application/python-api)
-- C/C++ UCP API: 👉 [UCP (`hb_ucp`) Overview](https://developer.d-robotics.cc/oe_s_doc/en/guide/ucp/ucp_overview)
-- LLM Toolchains: 👉 [S100 OE LLM Manual](https://developer.d-robotics.cc/oe_llm_s100p_doc/index.html) · [S600 OE LLM Manual](https://developer.d-robotics.cc/oe_llm_doc/index.html)
+- Python API: [RDK S hbm_runtime Python API Documentation](https://developer.d-robotics.cc/rdk_s_doc/en/Algorithm_Application/python-api)
+- C/C++ UCP API: [UCP (`hb_ucp`) Overview](https://developer.d-robotics.cc/oe_s_doc/en/guide/ucp/ucp_overview)
+- LLM Toolchains: [RDK S100 OE LLM Manual](https://developer.d-robotics.cc/oe_llm_s100p_doc/en/index.html) · [RDK S600 OE LLM Manual](https://developer.d-robotics.cc/oe_llm_doc/en/index.html)
 
 </DocScope>
 
@@ -215,6 +215,6 @@ The target directory README and source entry point define the model path, input 
 | Platform | Recommended Interface | Usage Notes |
 | :--- | :--- | :--- |
 | RDK X5, RDK OS >= 3.5.0 | `hbm_runtime` (Python) / `hb_dnn` (C++) | Recommended `main` branch; follow each sample's `README.md` |
-| RDK S100 / S100P / S600 | `hbm_runtime` (Python) / `hb_ucp` (C++) / OELLM SDK (LLM) | Recommended `main` branch; follow each sample's `README.md` |
+| RDK S100 / RDK S100P / RDK S600 | `hbm_runtime` (Python) / `hb_ucp` (C++) / OELLM SDK (LLM) | Recommended `main` branch; follow each sample's `README.md` |
 | RDK X5 (legacy demos) | `bpu_infer_lib_x5` / `hobot_dnn.pyeasy_dnn` | `rdk_x5_legacy` branch; follow target directory README |
 | RDK X3 (archive) | `bpu_infer_lib_x3` / `hobot_dnn.pyeasy_dnn` | `rdk_x3` branch; follow target directory README |

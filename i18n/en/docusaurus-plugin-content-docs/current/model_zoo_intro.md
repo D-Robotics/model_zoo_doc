@@ -38,7 +38,7 @@ RDK Model Zoo is a community-driven open-source project. Contributions of new mo
 
 ## Branch and Hardware Platform Mapping
 
-Starting from **v2.0.0 (unified source layout)**, RDK X5 and RDK S series (S100 / S100P / S600) share a single `samples/` directory on the stable delivery branch [`main`](https://github.com/D-Robotics/rdk_model_zoo/tree/main), using `--target` or `--platform` to select hardware. Legacy per-board branches and RDK X3 remain archived for compatibility:
+Starting from **v2.0.0 (unified source layout)**, RDK X5 and RDK S series (RDK S100 / RDK S100P / RDK S600) share a single `samples/` directory on the stable delivery branch [`main`](https://github.com/D-Robotics/rdk_model_zoo/tree/main), using `--target` or `--platform` to select hardware. Legacy per-board branches and RDK X3 remain archived for compatibility:
 
 | Target Hardware | Recommended Branch | Inference Interface | Entry Directory |
 | :--- | :--- | :--- | :--- |
@@ -53,7 +53,7 @@ Starting from **v2.0.0 (unified source layout)**, RDK X5 and RDK S series (S100 
 | Domain | Samples | Representative Models | Entry |
 | :--- | :---: | :--- | :--- |
 | **Vision** | 49 | Ultralytics YOLO (`YOLOv5u–YOLO26`), MobileSAM, EfficientSAM, Depth Anything V2, YOLO26 Depth, PaddleOCR, ByteTrack, CLIP, DINOv2, SigLIP, LiteAvatar, DiffusionDrive | [`samples/README.md`](https://github.com/D-Robotics/rdk_model_zoo/blob/main/samples/README.md) |
-| **LLM / VLM** | 4 | Official OELLM S600 Suite (32 profiles), Gemma4 (E2B / E4B), Gemma4-E2B VLM (native C++), MiniCPM5-2B (native C++) | [`samples/llm/`](https://github.com/D-Robotics/rdk_model_zoo/tree/main/samples/llm) |
+| **LLM / VLM** | 4 | Official OELLM Suite (RDK S600, 32 profiles), Gemma4 (E2B / E4B), Gemma4-E2B VLM (native C++), MiniCPM5-2B (native C++) | [`samples/llm/`](https://github.com/D-Robotics/rdk_model_zoo/tree/main/samples/llm) |
 | **Speech** | 3 | ASR (Wav2Vec2 / XLSR53), Paraformer, Keyword Spotting (KWS) | [`samples/speech/`](https://github.com/D-Robotics/rdk_model_zoo/tree/main/samples/speech) |
 | **Embodied VLA** | 2 | Upstream ACT & Pi0 robot manipulation policies (pinned Git submodules) | [`samples/vla/README.md`](https://github.com/D-Robotics/rdk_model_zoo/blob/main/samples/vla/README.md) |
 | **Robotics** | 1 | HIMLoco legged locomotion policy (Unitree Go2) | [`samples/robotics/himloco`](https://github.com/D-Robotics/rdk_model_zoo/tree/main/samples/robotics/himloco) |
@@ -62,7 +62,7 @@ The repository also ships [`skills/`](https://github.com/D-Robotics/rdk_model_zo
 
 ## Branch Descriptions
 
-<DocScope products="RDK-X5">
+<DocScope versions=">=3.5.0" products="RDK X5">
 
 ### RDK X5: main (Recommended) and Legacy Branches
 
@@ -86,7 +86,7 @@ Legacy branches:
 
 </DocScope>
 
-<DocScope products="RDK-X3">
+<DocScope versions=">=3.0.0" products="RDK X3">
 
 ### rdk_x3
 
@@ -106,14 +106,14 @@ Some demos support Jupyter Notebook interactive execution.
 
 </DocScope>
 
-<DocScope products="RDK-S100,RDK-S600">
+<DocScope versions=">=4.0.5" products="RDK-S100,RDK-S600">
 
 ### RDK S Series: main (Recommended) and Legacy Branches
 
-For RDK S100 / S100P / S600 boards, use the unified release branch **`main`** (RDK OS >= 4.0.5 recommended for S100; RDK OS >= 5.1.0 recommended for S600; match board image and runtime to published artifacts):
+For RDK S100 / RDK S100P / RDK S600 boards, use the unified release branch **`main`** (RDK OS >= 4.0.5 recommended for RDK S100; RDK OS >= 5.1.0 recommended for RDK S600; match board image and runtime to published artifacts):
 
 - Organized by domain across **Vision, LLM / VLM, Speech, and Embodied VLA**
-- Vision and speech Python samples uniformly use `hbm_runtime` (backed by `libhbucp`, sharing the same Python API style as X5's `libdnn`) with `--target auto|s100|s100p|s600` (or `--platform`)
+- Vision and speech Python samples uniformly use `hbm_runtime` (backed by `libhbucp`, sharing the same Python API style as RDK X5's `libdnn`) with `--target auto|s100|s100p|s600` (or `--platform`)
 - C++ runtimes use UCP (`hb_ucp` / `hb_dnn`); on-device LLM / VLM samples ship native C++ and official OELLM SDK 2.0.0 launchers
 - Published artifact manifests and benchmarks live in `docs/release/s/models.yaml` and `docs/release/s/benchmarks.yaml`
 

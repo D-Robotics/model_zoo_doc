@@ -16,7 +16,7 @@ cd rdk_model_zoo
 
 :::tip
 
-- **`main`** is the stable release delivery branch and is recommended for all new work. Browse all published X5 models and measured benchmarks in the **[Web Model Catalog](https://d-robotics.github.io/rdk_model_zoo/)**.
+- **`main`** is the stable release delivery branch and is recommended for all new work. Browse all published RDK X5 models and measured benchmarks in the **[Web Model Catalog](https://d-robotics.github.io/rdk_model_zoo/)**.
 - Legacy per-board branch `rdk_x5` and early demo branch `rdk_x5_legacy` remain archived for historical compatibility.
 
 :::
@@ -97,7 +97,7 @@ sample_name/
 
 RDK X5 Python samples uniformly use the `hbm_runtime` inference interface. For full API details, see [RDK X5 hbm_runtime Python API Documentation](https://developer.d-robotics.cc/rdk_x_doc/en/Basic_Application/multi_media_sp_dev_api/RDK_X5/pydev_multimedia_api_x5/ai-python-api?v=3.5.0&p=RDK+X5).
 
-C/C++ inference interface documentation: **`hb_dnn` C/C++ Inference Interface Documentation** 👉 [Runtime Development Docs](https://developer.d-robotics.cc/oe_x5_doc/cn/oe_mapper/source/runtime.html)
+C/C++ inference interface documentation: **`hb_dnn` C/C++ Inference Interface Documentation**: [Runtime Development Docs](https://developer.d-robotics.cc/oe_x5_doc/en/oe_mapper/source/runtime.html)
 
 ### hbm_runtime Basic Call Flow
 

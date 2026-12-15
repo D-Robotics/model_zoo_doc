@@ -13,7 +13,7 @@ sidebar_position: 8
 
 ## 性能与精度
 
-| 模型 | 指标 | Python `hbm_runtime` | C++ UCP | GitHub仓库 |
+| 模型 | 指标 | Python `hbm_runtime` | C++ UCP | GitHub 仓库 |
 | --- | --- | ---: | ---: | --- |
 | Paraformer-large-contextual | CER | 3.13% | 3.13% | [GitHub](https://github.com/D-Robotics/rdk_model_zoo/tree/main/samples/speech/paraformer) |
 | Paraformer-large-contextual | Encoder | 33.63 ms | 33.15 ms | [GitHub](https://github.com/D-Robotics/rdk_model_zoo/tree/main/samples/speech/paraformer) |

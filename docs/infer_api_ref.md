@@ -10,7 +10,7 @@ import DocScope from '@site/src/components/DocScope';
 
 ## 概述
 
-Model Zoo 的推理接口按硬件平台和分支选择。在统一交付分支 **`main`**（v2.0.0+）中，RDK X5 与 RDK S 系列（S100 / S100P / S600）的视觉、语音及机器人 Python sample 统一使用 **`hbm_runtime`**，C++ sample 分别使用 `hb_dnn` / `hb_ucp`，端侧 LLM / VLM 示例使用原生 C++ 或官方 OELLM SDK：
+Model Zoo 的推理接口按硬件平台和分支选择。在统一交付分支 **`main`**（v2.0.0+）中，RDK X5 与 RDK S 系列（RDK S100 / RDK S100P / RDK S600）的视觉、语音及机器人 Python sample 统一使用 **`hbm_runtime`**，C++ sample 分别使用 `hb_dnn` / `hb_ucp`，端侧 LLM / VLM 示例使用原生 C++ 或官方 OELLM SDK：
 
 | 平台 | 分支 | Python 接口 | C/C++ 接口 | 接口来源 |
 | :--- | :--- | :--- | :--- | :--- |
@@ -23,7 +23,7 @@ Model Zoo 的推理接口按硬件平台和分支选择。在统一交付分支 
 
 `hbm_runtime` 是 RDK X5 和 RDK S 系列统一使用的 Python 推理接口，接口名称一致，但底层依赖、模型格式和 NV12 输入方式存在差异：
 
-| 项目 | RDK X5 | RDK S 系列（S100 / S100P / S600） |
+| 项目 | RDK X5 | RDK S 系列（RDK S100 / RDK S100P / RDK S600） |
 | :--- | :--- | :--- |
 | 底层依赖 | `libdnn` | `libhbucp` |
 | 模型格式 | `.bin`（Bayes-E） | `.hbm`（Nash-E / Nash-M / Nash-P） |
@@ -75,8 +75,8 @@ result = outputs[model_name][output_names[0]]
 
 #### 详细 API 文档
 
-- Python API：👉 [RDK X5 hbm_runtime Python API 文档](https://developer.d-robotics.cc/rdk_x_doc/Basic_Application/multi_media_sp_dev_api/RDK_X5/pydev_multimedia_api_x5/ai-python-api)
-- C/C++ API：👉 [RDK X5 `hb_dnn` Runtime 开发文档](https://developer.d-robotics.cc/oe_x5_doc/cn/oe_mapper/source/runtime.html)
+- Python API：[RDK X5 hbm_runtime Python API 文档](https://developer.d-robotics.cc/rdk_x_doc/Basic_Application/multi_media_sp_dev_api/RDK_X5/pydev_multimedia_api_x5/ai-python-api)
+- C/C++ API：[RDK X5 `hb_dnn` Runtime 开发文档](https://developer.d-robotics.cc/oe_x5_doc/cn/oe_mapper/source/runtime.html)
 
 </DocScope>
 
@@ -121,9 +121,9 @@ result = outputs[model_name][output_names[0]]
 
 #### 详细 API 文档
 
-- Python API：👉 [RDK S hbm_runtime Python API 文档](https://developer.d-robotics.cc/rdk_s_doc/Algorithm_Application/python-api)
-- C/C++ UCP API：👉 [UCP（`hb_ucp`）接口总览](https://developer.d-robotics.cc/oe_s_doc/guide/ucp/ucp_overview)
-- 大模型工具链：👉 [S100 OE LLM 手册](https://developer.d-robotics.cc/oe_llm_s100p_doc/index.html) · [S600 OE LLM 手册](https://developer.d-robotics.cc/oe_llm_doc/index.html)
+- Python API：[RDK S hbm_runtime Python API 文档](https://developer.d-robotics.cc/rdk_s_doc/Algorithm_Application/python-api)
+- C/C++ UCP API：[UCP（`hb_ucp`）接口总览](https://developer.d-robotics.cc/oe_s_doc/guide/ucp/ucp_overview)
+- 大模型工具链：[RDK S100 OE LLM 手册](https://developer.d-robotics.cc/oe_llm_s100p_doc/index.html) · [RDK S600 OE LLM 手册](https://developer.d-robotics.cc/oe_llm_doc/index.html)
 
 </DocScope>
 
@@ -215,6 +215,6 @@ outputs = model.forward(input_tensor)
 | 平台 | 推荐接口 | 使用说明 |
 | :--- | :--- | :--- |
 | RDK X5，RDK OS >= 3.5.0 | `hbm_runtime`（Python）/ `hb_dnn`（C++） | 推荐 `main` 分支，按 sample `README_cn.md` 使用 |
-| RDK S100 / S100P / S600 | `hbm_runtime`（Python）/ `hb_ucp`（C++）/ OELLM SDK（LLM） | 推荐 `main` 分支，按 sample `README_cn.md` 使用 |
+| RDK S100 / RDK S100P / RDK S600 | `hbm_runtime`（Python）/ `hb_ucp`（C++）/ OELLM SDK（LLM） | 推荐 `main` 分支，按 sample `README_cn.md` 使用 |
 | RDK X5（历史 demo） | `bpu_infer_lib_x5` / `hobot_dnn.pyeasy_dnn` | `rdk_x5_legacy` 分支，按目标目录 README 使用 |
 | RDK X3（归档） | `bpu_infer_lib_x3` / `hobot_dnn.pyeasy_dnn` | `rdk_x3` 分支，按目标目录 README 使用 |

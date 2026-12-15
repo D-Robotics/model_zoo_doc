@@ -17,7 +17,7 @@ git checkout rdk_x3
 
 :::info
 
-`rdk_x3` 为 RDK X3 历史归档分支，不再作为新模型适配目标。RDK X5 / S100 / S100P / S600 的最新模型示例统一维护在 `main` 分支，可在 [在线模型目录](https://d-robotics.github.io/rdk_model_zoo/) 中浏览。
+`rdk_x3` 为 RDK X3 历史归档分支，不再作为新模型适配目标。RDK X5 / RDK S100 / RDK S100P / RDK S600 的最新模型示例统一维护在 `main` 分支，可在 [在线模型目录](https://d-robotics.github.io/rdk_model_zoo/) 中浏览。
 
 :::
 

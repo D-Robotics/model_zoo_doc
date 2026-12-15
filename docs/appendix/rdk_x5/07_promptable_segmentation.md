@@ -6,7 +6,7 @@ sidebar_position: 7
 
 以下性能由 `hrt_model_exec perf` 在 RDK X5 上测得。编码器和解码器分别计时，默认帧数为 200。
 
-| 模型组件 | 线程数 | 平均延迟(ms) | FPS | GitHub仓库 |
+| 模型组件 | 线程数 | 平均延迟(ms) | FPS | GitHub 仓库 |
 | --- | ---: | ---: | ---: | --- |
 | EfficientSAM-Tiny Encoder | 1 | 1451.073 | 0.689135 | [GitHub](https://github.com/D-Robotics/rdk_model_zoo/tree/main/samples/vision/efficient_sam) |
 | EfficientSAM-Tiny Encoder | 8 | 1974.671 | 3.965380 | [GitHub](https://github.com/D-Robotics/rdk_model_zoo/tree/main/samples/vision/efficient_sam) |

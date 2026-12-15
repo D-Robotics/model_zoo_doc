@@ -7,9 +7,9 @@ sidebar_products: "RDK S100, RDK S600"
 
 ## Branch and System Requirements
 
-Starting from **v2.0.0**, the RDK S series (**RDK S100 / S100P / S600**) and RDK X5 are maintained together on the default **`main`** branch. A single `samples/` directory targets all boards via `--target` or `--platform` (`auto` / `s100` / `s100p` / `s600`).
+Starting from **v2.0.0**, the RDK S series (**RDK S100 / RDK S100P / RDK S600**) and RDK X5 are maintained together on the default **`main`** branch. A single `samples/` directory targets all boards via `--target` or `--platform` (`auto` / `s100` / `s100p` / `s600`).
 
-- **RDK S100 / S100P**: Recommended OS **RDK OS >= 4.0.5** (or matching board image and runtime for published artifacts)
+- **RDK S100 / RDK S100P**: Recommended OS **RDK OS >= 4.0.5** (or matching board image and runtime for published artifacts)
 - **RDK S600**: Recommended OS **RDK OS >= 5.1.0** (LLM / VLM samples also require the matching OELLM SDK Runtime described in each sample's README)
 
 ```bash
@@ -19,7 +19,7 @@ cd rdk_model_zoo
 
 :::tip
 
-- **`main`** is the stable release delivery branch and is recommended for all new work. Browse models by board (S100 / S100P / S600), compare measured FPS and accuracy, and copy commands in the **[Web Model Catalog](https://d-robotics.github.io/rdk_model_zoo/)**.
+- **`main`** is the stable release delivery branch and is recommended for all new work. Browse models by board (RDK S100 / RDK S100P / RDK S600), compare measured FPS and accuracy, and copy commands in the **[Web Model Catalog](https://d-robotics.github.io/rdk_model_zoo/)**.
 - Legacy per-board branch `rdk_s` and early repository [RDK Model Zoo S](https://github.com/D-Robotics/rdk_model_zoo_s) remain archived for historical compatibility.
 
 :::
@@ -96,9 +96,9 @@ sample_name/
 
 RDK S series vision and speech Python samples uniformly use `hbm_runtime`, sharing the same Python API name as RDK X5 while targeting `libhbucp` underneath (whereas RDK X5 targets `libdnn`).
 
-- Python API: 👉 [RDK S hbm_runtime Python API Documentation](https://developer.d-robotics.cc/rdk_s_doc/en/Algorithm_Application/python-api)
-- C/C++ UCP API: **UCP (`hb_ucp`) Interface Documentation** 👉 [Overview](https://developer.d-robotics.cc/oe_s_doc/en/guide/ucp/ucp_overview)
-- LLM Toolchains: 👉 [S100 OE LLM Manual](https://developer.d-robotics.cc/oe_llm_s100p_doc/index.html) · [S600 OE LLM Manual](https://developer.d-robotics.cc/oe_llm_doc/index.html)
+- Python API: [RDK S hbm_runtime Python API Documentation](https://developer.d-robotics.cc/rdk_s_doc/en/Algorithm_Application/python-api)
+- C/C++ UCP API: **UCP (`hb_ucp`) Interface Documentation**: [Overview](https://developer.d-robotics.cc/oe_s_doc/en/guide/ucp/ucp_overview)
+- LLM Toolchains: [RDK S100 OE LLM Manual](https://developer.d-robotics.cc/oe_llm_s100p_doc/en/index.html) · [RDK S600 OE LLM Manual](https://developer.d-robotics.cc/oe_llm_doc/en/index.html)
 
 ### hbm_runtime Basic Call Flow
 
@@ -170,7 +170,7 @@ On-device LLM / VLM samples (`samples/llm/*`) provide native C++ and official OE
 
 ### 1. Run the Ultralytics YOLO11x Detection Sample (Python)
 
-Example on **RDK S100** (replace `--platform s100` with `s100p` or `s600` on S100P / S600):
+Example on **RDK S100** (replace `--platform s100` with `s100p` or `s600` on RDK S100P / RDK S600):
 
 ```bash
 # 1. Download the precompiled BPU model (.hbm)
@@ -231,11 +231,11 @@ Notes:
 
 - The first Python `run.sh` argument of the Ultralytics YOLO sample is the task (`detect` / `seg` / `pose` / `cls` / `obb`); the remaining arguments are forwarded to `main.py`
 - The C++ `run.sh` performs an out-of-tree CMake build first, then executes the binary; the build target is auto-discovered from the board SDK, or pinned with `YOLO_TARGET=x5|s100|s100p|s600`
-- C++ task arguments and per-task default model paths are documented in `runtime/cpp/README.md`; the S series uses `.hbm` artifacts matching the board (the S100 `nash-e` artifact above)
+- C++ task arguments and per-task default model paths are documented in `runtime/cpp/README.md`; the S series uses `.hbm` artifacts matching the board (the RDK S100 `nash-e` artifact above)
 
 ### 4. Initialize Embodied VLA Submodules (ACT / Pi0)
 
-ACT and Pi0 are integrated via pinned Git submodules (`act/` for S100 ACT; `pi0/` for S600 ACT and Pi0). Initialize them from the repository root and follow `samples/vla/README.md`:
+ACT and Pi0 are integrated via pinned Git submodules (`act/` for RDK S100 ACT; `pi0/` for RDK S600 ACT and Pi0). Initialize them from the repository root and follow `samples/vla/README.md`:
 
 ```bash
 git submodule sync -- samples/vla/act samples/vla/pi0
@@ -244,60 +244,60 @@ git submodule update --init --checkout samples/vla/act samples/vla/pi0
 
 ## Model Coverage (RDK S Series)
 
-The tables below list the main **RDK S100 / S100P / S600** samples in the unified `main` branch. See each sample's `README.md`, `docs/release/s/models.yaml`, or the [Web Model Catalog](https://d-robotics.github.io/rdk_model_zoo/) for variants, C++ support, newly converted artifacts, and measured benchmarks.
+The tables below list the main **RDK S100 / RDK S100P / RDK S600** samples in the unified `main` branch. See each sample's `README.md`, `docs/release/s/models.yaml`, or the [Web Model Catalog](https://d-robotics.github.io/rdk_model_zoo/) for variants, C++ support, newly converted artifacts, and measured benchmarks.
 
 ### Vision
 
 | Category | Model | Sample Directory | Supported Platforms |
 | :--- | :--- | :--- | :--- |
-| Multi-Task Vision | Ultralytics YOLO (`YOLOv5u–YOLO26`) | `samples/vision/ultralytics_yolo` | S100/S100P/S600 |
-| Object Detection | YOLOv5 | `samples/vision/yolov5` | S100/S600 |
-| Detection / Tracking | Faster R-CNN MobileNetV3-Large | `samples/vision/fasterrcnn` | S100/S100P/S600 |
-| Multi-Object Tracking | ByteTrack | `samples/vision/bytetrack` | S100/S100P/S600 |
-| Multi-Object Tracking | HobotMot (IOU 2.0) | `samples/vision/hobot_mot` | S100/S100P/S600 |
-| Person Re-ID | OSNet x1.0 | `samples/vision/osnet` | S100/S100P/S600 |
-| Prompt-Free Seg | YOLOE | `samples/vision/yoloe` | S100/S100P |
-| Promptable Seg | EfficientSAM-Tiny | `samples/vision/efficient_sam` | S100/S100P/S600 |
-| Promptable Seg | MobileSAM | `samples/vision/mobile_sam` | S100/S100P/S600 |
-| Image Classification | ResNet (18/34/50/101/152) | `samples/vision/resnet` | S100/S100P/S600 |
-| Image Classification | MobileNetV1/V2/V3/V4 | `samples/vision/mobilenetv1..v4` | S100/S100P/S600 |
-| Image Classification | EfficientNet | `samples/vision/efficientnet` | S100/S600 |
-| Image Classification | ViT | `samples/vision/vit` | S100 |
-| Video Action | 3D ResNet | `samples/vision/3dresnet` | S100 |
-| Semantic Seg | UNetMobileNet | `samples/vision/unetmobilenet` | S100/S600 |
-| Monocular Depth | Depth Anything V2 | `samples/vision/depth_anything_v2` | S100 |
-| Monocular Depth | YOLO26 Depth | `samples/vision/yolo26_depth` | S100/S100P/S600 |
-| OCR | PaddleOCR | `samples/vision/paddle_ocr` | S100/S600 |
-| Lane Detection | LaneNet | `samples/vision/lanenet` | S100 |
-| Point Cloud Seg | PointNet | `samples/vision/pointnet` | S100 |
-| Vision Encoder | DINOv2 | `samples/vision/dinov2` | S100/S100P/S600 |
-| Vision-Language | SigLIP | `samples/vision/siglip` | S100/S100P |
-| Talking Avatar | LiteAvatar | `samples/vision/lite_avatar` | S100/S100P/S600 |
-| End-to-End Driving | DiffusionDrive | `samples/vision/diffusiondrive` | S100P/S600 |
+| Multi-Task Vision | Ultralytics YOLO (`YOLOv5u–YOLO26`) | `samples/vision/ultralytics_yolo` | RDK S100 / RDK S100P / RDK S600 |
+| Object Detection | YOLOv5 | `samples/vision/yolov5` | RDK S100 / RDK S600 |
+| Detection / Tracking | Faster R-CNN MobileNetV3-Large | `samples/vision/fasterrcnn` | RDK S100 / RDK S100P / RDK S600 |
+| Multi-Object Tracking | ByteTrack | `samples/vision/bytetrack` | RDK S100 / RDK S100P / RDK S600 |
+| Multi-Object Tracking | HobotMot (IOU 2.0) | `samples/vision/hobot_mot` | RDK S100 / RDK S100P / RDK S600 |
+| Person Re-ID | OSNet x1.0 | `samples/vision/osnet` | RDK S100 / RDK S100P / RDK S600 |
+| Prompt-Free Seg | YOLOE | `samples/vision/yoloe` | RDK S100 / RDK S100P |
+| Promptable Seg | EfficientSAM-Tiny | `samples/vision/efficient_sam` | RDK S100 / RDK S100P / RDK S600 |
+| Promptable Seg | MobileSAM | `samples/vision/mobile_sam` | RDK S100 / RDK S100P / RDK S600 |
+| Image Classification | ResNet (18/34/50/101/152) | `samples/vision/resnet` | RDK S100 / RDK S100P / RDK S600 |
+| Image Classification | MobileNetV1/V2/V3/V4 | `samples/vision/mobilenetv1..v4` | RDK S100 / RDK S100P / RDK S600 |
+| Image Classification | EfficientNet | `samples/vision/efficientnet` | RDK S100 / RDK S600 |
+| Image Classification | ViT | `samples/vision/vit` | RDK S100 |
+| Video Action | 3D ResNet | `samples/vision/3dresnet` | RDK S100 |
+| Semantic Seg | UNetMobileNet | `samples/vision/unetmobilenet` | RDK S100 / RDK S600 |
+| Monocular Depth | Depth Anything V2 | `samples/vision/depth_anything_v2` | RDK S100 |
+| Monocular Depth | YOLO26 Depth | `samples/vision/yolo26_depth` | RDK S100 / RDK S100P / RDK S600 |
+| OCR | PaddleOCR | `samples/vision/paddle_ocr` | RDK S100 / RDK S600 |
+| Lane Detection | LaneNet | `samples/vision/lanenet` | RDK S100 |
+| Point Cloud Seg | PointNet | `samples/vision/pointnet` | RDK S100 |
+| Vision Encoder | DINOv2 | `samples/vision/dinov2` | RDK S100 / RDK S100P / RDK S600 |
+| Vision-Language | SigLIP | `samples/vision/siglip` | RDK S100 / RDK S100P |
+| Talking Avatar | LiteAvatar | `samples/vision/lite_avatar` | RDK S100 / RDK S100P / RDK S600 |
+| End-to-End Driving | DiffusionDrive | `samples/vision/diffusiondrive` | RDK S100P / RDK S600 |
 
 ### LLM / VLM
 
 | Category | Model | Sample Directory | Supported Platforms |
 | :--- | :--- | :--- | :--- |
-| LLM / VLM Suite | Official OELLM Suite (SDK 2.0.0, 32 profiles) | `samples/llm/oellm` | S600 |
-| Text Generation | Gemma4 E2B / E4B (SDK 2.0.0) | `samples/llm/gemma4` | S600 |
-| Vision-Language | Gemma4-E2B (native C++, chat/HTTP) | `samples/llm/gemma4-e2b` | S100/S100P/S600 |
-| Text Generation | MiniCPM5-2B (native C++) | `samples/llm/minicpm5-2b` | S100/S100P/S600 |
+| LLM / VLM Suite | Official OELLM Suite (SDK 2.0.0, 32 profiles) | `samples/llm/oellm` | RDK S600 |
+| Text Generation | Gemma4 E2B / E4B (SDK 2.0.0) | `samples/llm/gemma4` | RDK S600 |
+| Vision-Language | Gemma4-E2B (native C++, chat/HTTP) | `samples/llm/gemma4-e2b` | RDK S100 / RDK S100P / RDK S600 |
+| Text Generation | MiniCPM5-2B (native C++) | `samples/llm/minicpm5-2b` | RDK S100 / RDK S100P / RDK S600 |
 
 ### Speech
 
 | Category | Model | Sample Directory | Supported Platforms |
 | :--- | :--- | :--- | :--- |
-| Speech Recognition | ASR (Wav2Vec2 / XLSR53) | `samples/speech/asr` | S100/S600 |
-| Speech Recognition | Paraformer (Chinese ASR, 3-stage INT16 HBM) | `samples/speech/paraformer` | S100 |
-| Keyword Spotting | KWS (MDTC) | `samples/speech/kws` | S100 |
+| Speech Recognition | ASR (Wav2Vec2 / XLSR53) | `samples/speech/asr` | RDK S100 / RDK S600 |
+| Speech Recognition | Paraformer (Chinese ASR, 3-stage INT16 HBM) | `samples/speech/paraformer` | RDK S100 |
+| Keyword Spotting | KWS (MDTC) | `samples/speech/kws` | RDK S100 |
 
 ### Embodied AI / Robot Policy (VLA)
 
 | Category | Model | Sample Directory | Supported Platforms |
 | :--- | :--- | :--- | :--- |
-| Action Policy | ACT (Action Chunking Transformer) | `samples/vla/act`, `samples/vla/pi0` | S100/S600 |
-| Embodied VLA | Pi0 | `samples/vla/pi0` | S600 |
+| Action Policy | ACT (Action Chunking Transformer) | `samples/vla/act`, `samples/vla/pi0` | RDK S100 / RDK S600 |
+| Embodied VLA | Pi0 | `samples/vla/pi0` | RDK S600 |
 
 ## Shared Utilities (utils/py_utils/)
 

@@ -6,7 +6,7 @@ sidebar_position: 9
 
 编译使用 OpenExplorer v1.2.8 / Mapper 1.24.3；性能仅包含模型执行时间。
 
-| 平台 | 模型 | 输入尺寸 | 单线程延迟(ms) | 单线程FPS | 双线程总FPS | GitHub仓库 |
+| 平台 | 模型 | 输入尺寸 | 单线程延迟(ms) | 单线程FPS | 双线程总FPS | GitHub 仓库 |
 | --- | --- | --- | ---: | ---: | ---: | --- |
 | RDK X5 | YOLO26n Depth | 768x768 | 23.194 | 43.085 | 45.682 | [GitHub](https://github.com/D-Robotics/rdk_model_zoo/tree/main/samples/vision/yolo26_depth) |
 | RDK X5 | YOLO26s Depth | 768x768 | 36.168 | 27.637 | 28.615 | [GitHub](https://github.com/D-Robotics/rdk_model_zoo/tree/main/samples/vision/yolo26_depth) |

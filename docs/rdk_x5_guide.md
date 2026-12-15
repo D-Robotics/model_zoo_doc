@@ -16,7 +16,7 @@ cd rdk_model_zoo
 
 :::tip
 
-- **`main`** 是最新的稳定交付分支，推荐优先使用；可在 **[在线模型目录](https://d-robotics.github.io/rdk_model_zoo/)** 按板卡和任务检索所有 X5 已发布模型与实测性能。
+- **`main`** 是最新的稳定交付分支，推荐优先使用；可在 **[在线模型目录](https://d-robotics.github.io/rdk_model_zoo/)** 按板卡和任务检索所有 RDK X5 已发布模型与实测性能。
 - 原分板卡分支 `rdk_x5` 与早期 demo 分支 `rdk_x5_legacy` 仅作历史归档保留。
 
 :::
@@ -97,7 +97,7 @@ sample_name/
 
 RDK X5 的 Python sample 统一使用 `hbm_runtime` 推理接口。完整接口参考 [RDK X5 hbm_runtime Python API 文档](https://developer.d-robotics.cc/rdk_x_doc/Basic_Application/multi_media_sp_dev_api/RDK_X5/pydev_multimedia_api_x5/ai-python-api?v=3.5.0&p=RDK+X5)。
 
-C/C++ 推理接口文档：**`hb_dnn` C/C++ 推理接口文档** 👉 [Runtime 开发文档](https://developer.d-robotics.cc/oe_x5_doc/cn/oe_mapper/source/runtime.html)
+C/C++ 推理接口文档：**`hb_dnn` C/C++ 推理接口文档**：[Runtime 开发文档](https://developer.d-robotics.cc/oe_x5_doc/cn/oe_mapper/source/runtime.html)
 
 ### hbm_runtime 基础调用流程
 
@@ -318,7 +318,7 @@ bash samples/vision/ultralytics_yolo/model/download_model.sh \
 
 ## 历史分支（rdk_x5_legacy）
 
-如需查看或运行早期 X5 历史 demo，可切换到归档分支 `rdk_x5_legacy`：
+如需查看或运行早期 RDK X5 历史 demo，可切换到归档分支 `rdk_x5_legacy`：
 
 ```bash
 git clone https://github.com/D-Robotics/rdk_model_zoo.git

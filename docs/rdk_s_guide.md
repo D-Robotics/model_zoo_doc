@@ -7,9 +7,9 @@ sidebar_products: "RDK S100, RDK S600"
 
 ## 分支与系统要求
 
-自 **v2.0.0** 起，RDK S 系列（**RDK S100 / S100P / S600**）与 RDK X5 统一在默认分支 **`main`** 中维护，一套 `samples/` 目录通过 `--target` 或 `--platform` 参数（`auto` / `s100` / `s100p` / `s600`）切换目标板卡。
+自 **v2.0.0** 起，RDK S 系列（**RDK S100 / RDK S100P / RDK S600**）与 RDK X5 统一在默认分支 **`main`** 中维护，一套 `samples/` 目录通过 `--target` 或 `--platform` 参数（`auto` / `s100` / `s100p` / `s600`）切换目标板卡。
 
-- **RDK S100 / S100P**：推荐系统版本 **RDK OS >= 4.0.5**（或与已发布制品匹配的板端镜像与运行时）
+- **RDK S100 / RDK S100P**：推荐系统版本 **RDK OS >= 4.0.5**（或与已发布制品匹配的板端镜像与运行时）
 - **RDK S600**：推荐系统版本 **RDK OS >= 5.1.0**（LLM / VLM 需按各 sample README 准备配套 OELLM SDK Runtime）
 
 ```bash
@@ -19,7 +19,7 @@ cd rdk_model_zoo
 
 :::tip
 
-- **`main`** 是最新的稳定交付分支，推荐优先使用；可在 **[在线模型目录](https://d-robotics.github.io/rdk_model_zoo/)** 按板卡（S100 / S100P / S600）与任务筛选模型、查看实测 FPS 与精度并一键复制运行命令。
+- **`main`** 是最新的稳定交付分支，推荐优先使用；可在 **[在线模型目录](https://d-robotics.github.io/rdk_model_zoo/)** 按板卡（RDK S100 / RDK S100P / RDK S600）与任务筛选模型、查看实测 FPS 与精度并一键复制运行命令。
 - 原分板卡分支 `rdk_s` 与早期仓库 [RDK Model Zoo S](https://github.com/D-Robotics/rdk_model_zoo_s) 仅作历史归档保留。
 
 :::
@@ -96,9 +96,9 @@ sample_name/
 
 RDK S 系列的视觉与语音 Python sample 统一使用 `hbm_runtime` 推理接口，与 RDK X5 接口名称一致，底层依赖不同：RDK S 系列基于 `libhbucp`，RDK X5 基于 `libdnn`。
 
-- Python 接口文档：👉 [RDK S hbm_runtime Python API 文档](https://developer.d-robotics.cc/rdk_s_doc/Algorithm_Application/python-api)
-- C/C++ 接口文档：**UCP（`hb_ucp`）接口文档** 👉 [总览](https://developer.d-robotics.cc/oe_s_doc/guide/ucp/ucp_overview)
-- 大模型工具链文档：👉 [S100 OE LLM 手册](https://developer.d-robotics.cc/oe_llm_s100p_doc/index.html) · [S600 OE LLM 手册](https://developer.d-robotics.cc/oe_llm_doc/index.html)
+- Python 接口文档：[RDK S hbm_runtime Python API 文档](https://developer.d-robotics.cc/rdk_s_doc/Algorithm_Application/python-api)
+- C/C++ 接口文档：**UCP（`hb_ucp`）接口文档**：[总览](https://developer.d-robotics.cc/oe_s_doc/guide/ucp/ucp_overview)
+- 大模型工具链文档：[RDK S100 OE LLM 手册](https://developer.d-robotics.cc/oe_llm_s100p_doc/index.html) · [RDK S600 OE LLM 手册](https://developer.d-robotics.cc/oe_llm_doc/index.html)
 
 ### hbm_runtime 基础调用流程
 
@@ -170,7 +170,7 @@ class ResNetClassifier:
 
 ### 1. 运行 Ultralytics YOLO11x 检测 sample（Python）
 
-以下以 **RDK S100** 为例（在 S100P 或 S600 上将 `--platform s100` 替换为 `s100p` 或 `s600`）：
+以下以 **RDK S100** 为例（在 RDK S100P 或 RDK S600 上将 `--platform s100` 替换为 `s100p` 或 `s600`）：
 
 ```bash
 # 1. 下载预编译好的 BPU 模型（.hbm）
@@ -231,11 +231,11 @@ bash samples/vision/ultralytics_yolo/model/download_model.sh \
 
 - Ultralytics YOLO Python `run.sh` 的首个参数为任务（`detect` / `seg` / `pose` / `cls` / `obb`），其余参数转发给 `main.py`
 - C++ `run.sh` 先用 CMake 完成 out-of-tree 构建，再运行可执行文件；构建目标默认自动探测板端 SDK，也可用 `YOLO_TARGET=x5|s100|s100p|s600` 显式指定
-- C++ 各任务的参数与默认模型路径见 `runtime/cpp/README.md`；S 系列使用与板卡配套的 `.hbm` 模型（如上例的 S100 `nash-e` 产物）
+- C++ 各任务的参数与默认模型路径见 `runtime/cpp/README.md`；S 系列使用与板卡配套的 `.hbm` 模型（如上例的 RDK S100 `nash-e` 产物）
 
 ### 4. 获取具身 VLA 子模块（ACT / Pi0）
 
-ACT 和 Pi0 通过固定 Git 子模块集成（S100 ACT 使用 `act/`；S600 ACT 与 Pi0 使用 `pi0/`），在仓库根目录初始化后按 `samples/vla/README_cn.md` 指南运行：
+ACT 和 Pi0 通过固定 Git 子模块集成（RDK S100 ACT 使用 `act/`；RDK S600 ACT 与 Pi0 使用 `pi0/`），在仓库根目录初始化后按 `samples/vla/README_cn.md` 指南运行：
 
 ```bash
 git submodule sync -- samples/vla/act samples/vla/pi0
@@ -244,60 +244,60 @@ git submodule update --init --checkout samples/vla/act samples/vla/pi0
 
 ## 模型支持范围（RDK S 系列）
 
-下表列出统一 `main` 分支中面向 **RDK S100 / S100P / S600** 的主要示例；各模型变体、C++ 支持范围、新增转换制品与详细指标请参阅对应目录 `README_cn.md`、`docs/release/s/models.yaml` 或 [在线模型目录](https://d-robotics.github.io/rdk_model_zoo/)。
+下表列出统一 `main` 分支中面向 **RDK S100 / RDK S100P / RDK S600** 的主要示例；各模型变体、C++ 支持范围、新增转换制品与详细指标请参阅对应目录 `README_cn.md`、`docs/release/s/models.yaml` 或 [在线模型目录](https://d-robotics.github.io/rdk_model_zoo/)。
 
 ### 视觉（Vision）
 
 | 类别 | 模型 | Sample 目录 | 支持平台 |
 | :--- | :--- | :--- | :--- |
-| 视觉多任务 | Ultralytics YOLO（`YOLOv5u–YOLO26`） | `samples/vision/ultralytics_yolo` | S100/S100P/S600 |
-| 目标检测 | YOLOv5 | `samples/vision/yolov5` | S100/S600 |
-| 目标检测 / 跟踪 | Faster R-CNN MobileNetV3-Large | `samples/vision/fasterrcnn` | S100/S100P/S600 |
-| 多目标跟踪 | ByteTrack | `samples/vision/bytetrack` | S100/S100P/S600 |
-| 多目标跟踪 | HobotMot（IOU 2.0） | `samples/vision/hobot_mot` | S100/S100P/S600 |
-| 行人重识别 | OSNet x1.0 | `samples/vision/osnet` | S100/S100P/S600 |
-| 免提示实例分割 | YOLOE | `samples/vision/yoloe` | S100/S100P |
-| 提示式图像分割 | EfficientSAM-Tiny | `samples/vision/efficient_sam` | S100/S100P/S600 |
-| 提示式图像分割 | MobileSAM | `samples/vision/mobile_sam` | S100/S100P/S600 |
-| 图像分类 | ResNet（18/34/50/101/152） | `samples/vision/resnet` | S100/S100P/S600 |
-| 图像分类 | MobileNetV1/V2/V3/V4 | `samples/vision/mobilenetv1..v4` | S100/S100P/S600 |
-| 图像分类 | EfficientNet | `samples/vision/efficientnet` | S100/S600 |
-| 图像分类 | ViT | `samples/vision/vit` | S100 |
-| 视频动作分类 | 3D ResNet | `samples/vision/3dresnet` | S100 |
-| 语义分割 | UNetMobileNet | `samples/vision/unetmobilenet` | S100/S600 |
-| 单目深度估计 | Depth Anything V2 | `samples/vision/depth_anything_v2` | S100 |
-| 单目深度估计 | YOLO26 Depth | `samples/vision/yolo26_depth` | S100/S100P/S600 |
-| OCR 检测与识别 | PaddleOCR | `samples/vision/paddle_ocr` | S100/S600 |
-| 车道线检测 | LaneNet | `samples/vision/lanenet` | S100 |
-| 点云分割 | PointNet | `samples/vision/pointnet` | S100 |
-| 视觉特征编码 | DINOv2 | `samples/vision/dinov2` | S100/S100P/S600 |
-| 视觉-语言编码 | SigLIP | `samples/vision/siglip` | S100/S100P |
-| 音频驱动数字人 | LiteAvatar | `samples/vision/lite_avatar` | S100/S100P/S600 |
-| 端到端规划驾驶 | DiffusionDrive | `samples/vision/diffusiondrive` | S100P/S600 |
+| 视觉多任务 | Ultralytics YOLO（`YOLOv5u–YOLO26`） | `samples/vision/ultralytics_yolo` | RDK S100 / RDK S100P / RDK S600 |
+| 目标检测 | YOLOv5 | `samples/vision/yolov5` | RDK S100 / RDK S600 |
+| 目标检测 / 跟踪 | Faster R-CNN MobileNetV3-Large | `samples/vision/fasterrcnn` | RDK S100 / RDK S100P / RDK S600 |
+| 多目标跟踪 | ByteTrack | `samples/vision/bytetrack` | RDK S100 / RDK S100P / RDK S600 |
+| 多目标跟踪 | HobotMot（IOU 2.0） | `samples/vision/hobot_mot` | RDK S100 / RDK S100P / RDK S600 |
+| 行人重识别 | OSNet x1.0 | `samples/vision/osnet` | RDK S100 / RDK S100P / RDK S600 |
+| 免提示实例分割 | YOLOE | `samples/vision/yoloe` | RDK S100 / RDK S100P |
+| 提示式图像分割 | EfficientSAM-Tiny | `samples/vision/efficient_sam` | RDK S100 / RDK S100P / RDK S600 |
+| 提示式图像分割 | MobileSAM | `samples/vision/mobile_sam` | RDK S100 / RDK S100P / RDK S600 |
+| 图像分类 | ResNet（18/34/50/101/152） | `samples/vision/resnet` | RDK S100 / RDK S100P / RDK S600 |
+| 图像分类 | MobileNetV1/V2/V3/V4 | `samples/vision/mobilenetv1..v4` | RDK S100 / RDK S100P / RDK S600 |
+| 图像分类 | EfficientNet | `samples/vision/efficientnet` | RDK S100 / RDK S600 |
+| 图像分类 | ViT | `samples/vision/vit` | RDK S100 |
+| 视频动作分类 | 3D ResNet | `samples/vision/3dresnet` | RDK S100 |
+| 语义分割 | UNetMobileNet | `samples/vision/unetmobilenet` | RDK S100 / RDK S600 |
+| 单目深度估计 | Depth Anything V2 | `samples/vision/depth_anything_v2` | RDK S100 |
+| 单目深度估计 | YOLO26 Depth | `samples/vision/yolo26_depth` | RDK S100 / RDK S100P / RDK S600 |
+| OCR 检测与识别 | PaddleOCR | `samples/vision/paddle_ocr` | RDK S100 / RDK S600 |
+| 车道线检测 | LaneNet | `samples/vision/lanenet` | RDK S100 |
+| 点云分割 | PointNet | `samples/vision/pointnet` | RDK S100 |
+| 视觉特征编码 | DINOv2 | `samples/vision/dinov2` | RDK S100 / RDK S100P / RDK S600 |
+| 视觉-语言编码 | SigLIP | `samples/vision/siglip` | RDK S100 / RDK S100P |
+| 音频驱动数字人 | LiteAvatar | `samples/vision/lite_avatar` | RDK S100 / RDK S100P / RDK S600 |
+| 端到端规划驾驶 | DiffusionDrive | `samples/vision/diffusiondrive` | RDK S100P / RDK S600 |
 
 ### 大语言模型与多模态（LLM / VLM）
 
 | 类别 | 模型 | Sample 目录 | 支持平台 |
 | :--- | :--- | :--- | :--- |
-| 多模态大模型 | 官方 OELLM 套件（SDK 2.0.0，32 配置） | `samples/llm/oellm` | S600 |
-| 文本生成 | Gemma4 E2B / E4B（SDK 2.0.0） | `samples/llm/gemma4` | S600 |
-| 视觉-语言模型 | Gemma4-E2B（原生 C++，对话/HTTP） | `samples/llm/gemma4-e2b` | S100/S100P/S600 |
-| 文本生成 | MiniCPM5-2B（原生 C++） | `samples/llm/minicpm5-2b` | S100/S100P/S600 |
+| 多模态大模型 | 官方 OELLM 套件（SDK 2.0.0，32 配置） | `samples/llm/oellm` | RDK S600 |
+| 文本生成 | Gemma4 E2B / E4B（SDK 2.0.0） | `samples/llm/gemma4` | RDK S600 |
+| 视觉-语言模型 | Gemma4-E2B（原生 C++，对话/HTTP） | `samples/llm/gemma4-e2b` | RDK S100 / RDK S100P / RDK S600 |
+| 文本生成 | MiniCPM5-2B（原生 C++） | `samples/llm/minicpm5-2b` | RDK S100 / RDK S100P / RDK S600 |
 
 ### 语音（Speech）
 
 | 类别 | 模型 | Sample 目录 | 支持平台 |
 | :--- | :--- | :--- | :--- |
-| 语音识别 | ASR（Wav2Vec2 / XLSR53） | `samples/speech/asr` | S100/S600 |
-| 语音识别 | Paraformer（中文 ASR，三段 INT16 HBM） | `samples/speech/paraformer` | S100 |
-| 关键词检测 | KWS（MDTC） | `samples/speech/kws` | S100 |
+| 语音识别 | ASR（Wav2Vec2 / XLSR53） | `samples/speech/asr` | RDK S100 / RDK S600 |
+| 语音识别 | Paraformer（中文 ASR，三段 INT16 HBM） | `samples/speech/paraformer` | RDK S100 |
+| 关键词检测 | KWS（MDTC） | `samples/speech/kws` | RDK S100 |
 
 ### 具身智能 / 机械臂策略（VLA）
 
 | 类别 | 模型 | Sample 目录 | 支持平台 |
 | :--- | :--- | :--- | :--- |
-| 动作策略 | ACT（Action Chunking Transformer） | `samples/vla/act`、`samples/vla/pi0` | S100/S600 |
-| 具身 VLA | Pi0 | `samples/vla/pi0` | S600 |
+| 动作策略 | ACT（Action Chunking Transformer） | `samples/vla/act`、`samples/vla/pi0` | RDK S100 / RDK S600 |
+| 具身 VLA | Pi0 | `samples/vla/pi0` | RDK S600 |
 
 ## 共享工具（utils/py_utils/）
 

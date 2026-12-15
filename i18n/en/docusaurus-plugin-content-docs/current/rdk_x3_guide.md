@@ -17,7 +17,7 @@ git checkout rdk_x3
 
 :::info
 
-`rdk_x3` is an archive-only branch for RDK X3 and is no longer an active adaptation target. Latest models for RDK X5 / S100 / S100P / S600 are maintained on the unified `main` branch and can be browsed in the [Web Model Catalog](https://d-robotics.github.io/rdk_model_zoo/).
+`rdk_x3` is an archive-only branch for RDK X3 and is no longer an active adaptation target. Latest models for RDK X5 / RDK S100 / RDK S100P / RDK S600 are maintained on the unified `main` branch and can be browsed in the [Web Model Catalog](https://d-robotics.github.io/rdk_model_zoo/).
 
 :::
 

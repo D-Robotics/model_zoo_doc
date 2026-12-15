@@ -34,7 +34,7 @@ RDK Model Zoo 是一个社区开源共建项目。我们非常欢迎开发者贡
 
 ## 分支与硬件平台对应关系
 
-自 **v2.0.0（统一源码架构）** 起，RDK X5 与 RDK S 系列（S100 / S100P / S600）共用主交付分支 [`main`](https://github.com/D-Robotics/rdk_model_zoo/tree/main) 下的同一份 `samples/` 目录，通过 `--target` 或 `--platform` 参数切换目标板卡；历史分板卡分支和 RDK X3 分支保留用于兼容和归档：
+自 **v2.0.0（统一源码架构）** 起，RDK X5 与 RDK S 系列（RDK S100 / RDK S100P / RDK S600）共用主交付分支 [`main`](https://github.com/D-Robotics/rdk_model_zoo/tree/main) 下的同一份 `samples/` 目录，通过 `--target` 或 `--platform` 参数切换目标板卡；历史分板卡分支和 RDK X3 分支保留用于兼容和归档：
 
 | 目标硬件 | 推荐分支 | 推理接口 | 使用入口 |
 | :--- | :--- | :--- | :--- |
@@ -49,7 +49,7 @@ RDK Model Zoo 是一个社区开源共建项目。我们非常欢迎开发者贡
 | 领域 | 示例数 | 代表模型 | 索引入口 |
 | :--- | :---: | :--- | :--- |
 | **计算机视觉** | 49 | Ultralytics YOLO（`YOLOv5u–YOLO26`）、MobileSAM、EfficientSAM、Depth Anything V2、YOLO26 Depth、PaddleOCR、ByteTrack、CLIP、DINOv2、SigLIP、LiteAvatar、DiffusionDrive 等 | [`samples/README_cn.md`](https://github.com/D-Robotics/rdk_model_zoo/blob/main/samples/README_cn.md) |
-| **大语言模型 / 多模态** | 4 | 官方 OELLM S600 套件（32 配置）、Gemma4（E2B / E4B）、Gemma4-E2B VLM（原生 C++）、MiniCPM5-2B（原生 C++） | [`samples/llm/`](https://github.com/D-Robotics/rdk_model_zoo/tree/main/samples/llm) |
+| **大语言模型 / 多模态** | 4 | 官方 OELLM 套件（RDK S600，32 配置）、Gemma4（E2B / E4B）、Gemma4-E2B VLM（原生 C++）、MiniCPM5-2B（原生 C++） | [`samples/llm/`](https://github.com/D-Robotics/rdk_model_zoo/tree/main/samples/llm) |
 | **语音处理** | 3 | ASR（Wav2Vec2 / XLSR53）、Paraformer、关键词检测（KWS） | [`samples/speech/`](https://github.com/D-Robotics/rdk_model_zoo/tree/main/samples/speech) |
 | **具身 VLA** | 2 | 上游 ACT 与 Pi0 机械臂策略集成（固定 Git 子模块） | [`samples/vla/README_cn.md`](https://github.com/D-Robotics/rdk_model_zoo/blob/main/samples/vla/README_cn.md) |
 | **机器人运控** | 1 | HIMLoco 足式机器人运动控制策略（Unitree Go2） | [`samples/robotics/himloco`](https://github.com/D-Robotics/rdk_model_zoo/tree/main/samples/robotics/himloco) |
@@ -106,10 +106,10 @@ RDK X3 设备专用归档分支（不再作为新模型适配目标）。
 
 ### RDK S 系列：main（推荐）与历史分支
 
-RDK S100 / S100P / S600 系列板卡推荐直接使用统一交付分支 **`main`**（S100 推荐 RDK OS >= 4.0.5，S600 推荐 RDK OS >= 5.1.0，或使用与已发布制品匹配的板端镜像与运行时）：
+RDK S100 / RDK S100P / RDK S600 系列板卡推荐直接使用统一交付分支 **`main`**（RDK S100 推荐 RDK OS >= 4.0.5，RDK S600 推荐 RDK OS >= 5.1.0，或使用与已发布制品匹配的板端镜像与运行时）：
 
 - 一套 `samples/` 目录按领域组织，覆盖 **Vision（视觉）、LLM / VLM（大模型）、Speech（语音）和 VLA（具身智能）**
-- 视觉与语音 Python sample 统一使用 `hbm_runtime` 接口（底层基于 `libhbucp`，与 X5 的 `libdnn` 共享统一 Python API 风格），通过 `--target auto|s100|s100p|s600`（或 `--platform`）选择板卡
+- 视觉与语音 Python sample 统一使用 `hbm_runtime` 接口（底层基于 `libhbucp`，与 RDK X5 的 `libdnn` 共享统一 Python API 风格），通过 `--target auto|s100|s100p|s600`（或 `--platform`）选择板卡
 - C++ 推理基于 UCP（`hb_ucp` / `hb_dnn`）；端侧 LLM / VLM 示例提供原生 C++ 及官方 OELLM SDK 2.0.0 入口
 - 所有已发布制品清单与基准数据统一维护在 `docs/release/s/models.yaml` 与 `docs/release/s/benchmarks.yaml`
 
