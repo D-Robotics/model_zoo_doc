@@ -73,7 +73,7 @@ body.plugin-id-os-rdk-s600        .navbar-version-dropdown--os-rdk-s600 {
 }
 
 /* ------------------------------------------------------------------ */
-/* 文档版本和产品选择器样式 */
+/* 文档产品选择器样式 */
 .doc-scope-selectors {
   display: flex;
   gap: 1rem;
