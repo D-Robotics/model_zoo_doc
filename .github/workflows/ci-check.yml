@@ -32,7 +32,8 @@ jobs:
       - name: Detect metadata-only changes
         id: meta
         run: |
-          git fetch --no-tags --depth=50 origin "+refs/heads/${{ github.head_ref }}:refs/remotes/pr-head" || true
+          # refs/pull/<n>/head 在 base 仓库中，同仓分支和 fork PR 都可用
+          git fetch --no-tags --depth=50 origin "+refs/pull/${{ github.event.pull_request.number }}/head:refs/remotes/pr-head" || true
           git fetch --no-tags --depth=50 origin "${{ github.base_ref }}" || true
           base=$(git merge-base FETCH_HEAD refs/remotes/pr-head 2>/dev/null)
           if [ -n "$base" ] && git diff --quiet "$base" refs/remotes/pr-head -- . ':(exclude).github/**' ':(exclude)README.md' ':(exclude)LICENSE*'; then
