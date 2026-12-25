@@ -89,7 +89,7 @@ The RDK S series Python samples uniformly use the `hbm_runtime` inference interf
 
 For the complete interface reference [RDK S hbm_runtime Python API Documentation](https://developer.d-robotics.cc/rdk_s_doc/en/Algorithm_Application/python-api)
 
-C/C++ inference interface documentation: **UCP (`hb_ucp`) Interface Documentation** 👉 [Overview](https://developer.d-robotics.cc/oe_s_doc/en/guide/ucp/ucp_overview)
+C/C++ inference interface documentation: **UCP (`hb_ucp`) Interface Documentation** [Overview](https://developer.d-robotics.cc/oe_s_doc/en/guide/ucp/ucp_overview)
 
 ### hbm_runtime Basic Call Flow
 

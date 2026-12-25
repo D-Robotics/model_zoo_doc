@@ -6,7 +6,7 @@ sidebar_position: 1
 
 
 
-| Device | Model | 输入尺寸 | 类别数 | 单线程延迟(ms) | 单线程FPS | 双线程延迟(ms) | 双线程FPS | CPU延迟(ms) | 参数量(M) | FLOPs(B) | GitHub仓库 |
+| Device | Model | 输入尺寸 | 类别数 | 单线程延迟(ms) | 单线程 FPS | 双线程延迟(ms) | 双线程 FPS | CPU 延迟(ms) | 参数量(M) | FLOPs(B) | GitHub 仓库 |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
 | S100 | EfficientNet_lite0 | 224x224 | 1000 | 0.448 | 2107.8 | 0.591 | 4827.9 | - | 4.7 | - | [GitHub](https://github.com/D-Robotics/rdk_model_zoo_s/tree/s100/samples/Vision/EfficientNet) |
 | S100 | EfficientNet_lite1 | 240x240 | 1000 | 0.489 | 1949.0 | 0.708 | 4086.5 | - | 5.4 | - | [GitHub](https://github.com/D-Robotics/rdk_model_zoo_s/tree/s100/samples/Vision/EfficientNet) |

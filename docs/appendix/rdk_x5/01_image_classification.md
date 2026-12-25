@@ -4,7 +4,7 @@ sidebar_position: 1
 
 # 图像分类
 
-| Model | 输入尺寸 | 参数量(M) | Float Top-1 | Quant Top-1 | 单线程延迟(ms) | FPS | GitHub仓库 |
+| Model | 输入尺寸 | 参数量(M) | Float Top-1 | Quant Top-1 | 单线程延迟(ms) | FPS | GitHub 仓库 |
 | --- | --- | --- | --- | --- | --- | --- | --- |
 | convnext_tiny | 224x224 | 28.6 | 80.65% | 79.98% | 19.53 | 201.6 | [GitHub](https://github.com/D-Robotics/rdk_model_zoo/tree/rdk_x5/samples/vision/convnext) |
 | edgenext_xxsmall | 256x256 | 1.33 | 71.43% | 69.34% | 1.65 | 2191.3 | [GitHub](https://github.com/D-Robotics/rdk_model_zoo/tree/rdk_x5/samples/vision/edgenext) |
