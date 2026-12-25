@@ -27,10 +27,10 @@ RDK Model Zoo 是一个社区开源共建项目。我们非常欢迎开发者贡
 
 | 目标板卡 | Target ID | CPU | BPU（INT8） | 推荐系统 | 发布制品 |
 | :--- | :--- | :--- | :--- | :--- | :--- |
-| **[RDK X5](https://www.d-robotics.cc/rdkX5)** | `x5` | 8× Cortex-A55 | 1× Bayes-E，10 TOPS | RDK OS >= 3.5.0 | [`docs/release/x5/`](https://github.com/D-Robotics/rdk_model_zoo/tree/main/docs/release/x5) |
-| **[RDK S100](https://www.d-robotics.cc/rdkS100)** | `s100` | 6× Cortex-A78AE | 1× Nash-E，80 TOPS | RDK OS >= 4.0.5 | [`docs/release/s/`](https://github.com/D-Robotics/rdk_model_zoo/tree/main/docs/release/s) |
-| **[RDK S100P](https://www.d-robotics.cc/rdkS100)** | `s100p` | 6× Cortex-A78AE | 1× Nash-M，128 TOPS | 匹配发布制品 | [`docs/release/s/`](https://github.com/D-Robotics/rdk_model_zoo/tree/main/docs/release/s) |
-| **[RDK S600](https://www.d-robotics.cc/rdkS600)** | `s600` | 18× Cortex-A78AE | 4× Nash-P，560 TOPS | RDK OS >= 5.1.0 | [`docs/release/s/`](https://github.com/D-Robotics/rdk_model_zoo/tree/main/docs/release/s) |
+| **[RDK X5](https://www.d-robotics.cc/rdkx5)** | `x5` | 8× Cortex-A55 | 1× Bayes-E，10 TOPS | RDK OS >= 3.5.0 | [`docs/release/x5/`](https://github.com/D-Robotics/rdk_model_zoo/tree/main/docs/release/x5) |
+| **[RDK S100](https://www.d-robotics.cc/rdks100)** | `s100` | 6× Cortex-A78AE | 1× Nash-E，80 TOPS | RDK OS >= 4.0.5 | [`docs/release/s/`](https://github.com/D-Robotics/rdk_model_zoo/tree/main/docs/release/s) |
+| **[RDK S100P](https://www.d-robotics.cc/rdks100)** | `s100p` | 6× Cortex-A78AE | 1× Nash-M，128 TOPS | 匹配发布制品 | [`docs/release/s/`](https://github.com/D-Robotics/rdk_model_zoo/tree/main/docs/release/s) |
+| **[RDK S600](https://developer-legacy.d-robotics.cc/rdks600)** | `s600` | 18× Cortex-A78AE | 4× Nash-P，560 TOPS | RDK OS >= 5.1.0 | [`docs/release/s/`](https://github.com/D-Robotics/rdk_model_zoo/tree/main/docs/release/s) |
 
 ## 分支与硬件平台对应关系
 
